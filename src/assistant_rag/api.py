@@ -9,6 +9,7 @@ from importlib import metadata
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
 from assistant_rag.embeddings import charger_modele
@@ -130,6 +131,11 @@ def creer_app(fabrique: Callable[[], Services] = services_par_defaut) -> FastAPI
     def services(request: Request) -> Services:
         resultat: Services = request.app.state.services
         return resultat
+
+    @app.get("/", include_in_schema=False)
+    def accueil() -> RedirectResponse:
+        """Redirige la racine vers la documentation interactive."""
+        return RedirectResponse(url="/docs")
 
     @app.get("/sante")
     def sante(request: Request) -> EtatSante:

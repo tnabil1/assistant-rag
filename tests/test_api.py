@@ -99,3 +99,9 @@ def test_llm_en_panne_donne_une_erreur_503() -> None:
     with TestClient(creer_app(services_en_panne)) as client:
         reponse = client.post("/demander", json={"question": "Délai ?", "reranker": False})
     assert reponse.status_code == 503
+
+
+def test_la_racine_redirige_vers_la_documentation(client: TestClient) -> None:
+    reponse = client.get("/", follow_redirects=False)
+    assert reponse.status_code == 307
+    assert reponse.headers["location"] == "/docs"
