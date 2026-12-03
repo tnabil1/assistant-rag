@@ -31,6 +31,8 @@ def conn() -> Iterator[Connexion]:
     try:
         connexion = connecter(DSN_TEST)
     except psycopg.OperationalError:
+        if os.environ.get("CI"):
+            raise
         pytest.skip("PostgreSQL n'est pas disponible : lancez « docker compose up -d ».")
     connexion.execute("TRUNCATE documents CASCADE")
     yield connexion

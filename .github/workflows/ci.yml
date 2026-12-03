@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  qualite:
+    name: Qualité et tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: biolia
+          POSTGRES_PASSWORD: biolia
+          POSTGRES_DB: biolia_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U biolia -d biolia_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      ASSISTANT_DSN_TEST: postgresql://biolia:biolia@localhost:5432/biolia_test
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Installer Python et les dépendances
+        run: uv sync --locked
+
+      - name: Ruff (linting)
+        run: uv run ruff check
+
+      - name: Ruff (formatage)
+        run: uv run ruff format --check
+
+      - name: Mypy
+        run: uv run mypy src
+
+      - name: Tests (unitaires et intégration PostgreSQL)
+        run: uv run pytest -v
+
+  docker:
+    name: Image Docker
+    runs-on: ubuntu-latest
+    needs: qualite
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Construire l'image
+        run: docker build -t assistant-rag:ci .
+
+      - name: Vérifier que l'image démarre
+        run: docker run --rm assistant-rag:ci assistant-rag version

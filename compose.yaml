@@ -23,6 +23,25 @@ services:
     volumes:
       - modeles-ollama:/root/.ollama
 
+  api:
+    build: .
+    image: assistant-rag:0.1.0
+    environment:
+      ASSISTANT_DSN: postgresql://biolia:biolia@postgres:5432/biolia
+      OLLAMA_URL: http://ollama:11434
+      ASSISTANT_LLM: qwen2.5:3b
+    ports:
+      - "8000:8000"
+    volumes:
+      - modeles-hf:/modeles
+      - ./corpus:/corpus:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+
 volumes:
   donnees-postgres:
   modeles-ollama:
+  modeles-hf:
