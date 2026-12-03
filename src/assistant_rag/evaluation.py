@@ -37,16 +37,17 @@ def charger_questions(chemin: Path) -> list[Question]:
             continue
         try:
             donnees = json.loads(ligne)
-        except json.JSONDecodeError as erreur:
-            raise ValueError(f"{chemin}, ligne {numero} : JSON invalide") from erreur
-        questions.append(
-            Question(
+            question = Question(
                 identifiant=donnees["id"],
                 texte=donnees["question"],
                 langue=donnees["langue"],
                 pertinents=frozenset(donnees["pertinents"]),
             )
-        )
+        except json.JSONDecodeError as erreur:
+            raise ValueError(f"{chemin}, ligne {numero} : JSON invalide") from erreur
+        except KeyError as erreur:
+            raise ValueError(f"{chemin}, ligne {numero} : champ manquant {erreur}") from erreur
+        questions.append(question)
     return questions
 
 

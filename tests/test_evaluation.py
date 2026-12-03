@@ -67,6 +67,17 @@ def test_charger_questions(tmp_path: Path) -> None:
 
 def test_charger_questions_signale_la_ligne_invalide(tmp_path: Path) -> None:
     fichier = tmp_path / "q.jsonl"
-    fichier.write_text('{"id": "q1"}\n{pas du json}\n', encoding="utf-8")
+    fichier.write_text(
+        '{"id": "q1", "langue": "fr", "question": "Délai ?", "pertinents": ["a.md"]}\n'
+        "{pas du json}\n",
+        encoding="utf-8",
+    )
     with pytest.raises(ValueError, match="ligne 2"):
+        charger_questions(fichier)
+
+
+def test_charger_questions_signale_un_champ_manquant(tmp_path: Path) -> None:
+    fichier = tmp_path / "q.jsonl"
+    fichier.write_text('{"id": "q1", "langue": "fr"}\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="champ manquant"):
         charger_questions(fichier)
