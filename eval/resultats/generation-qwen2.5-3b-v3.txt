@@ -1,0 +1,34 @@
+Modèle : qwen2.5:3b, prompt : v3
+
+RATÉ  g01 [fr->fr] faits 0/1       cité        9.2 s  Quel est le délai de livraison à Rabat ?
+        réponse : "[1] La livraison est gratuite à partir de 300 DH d'achat. En dessous, les frais de livraison sont de 30 DH par commande."
+OK    g02 [fr->fr] faits 1/1       cité        3.7 s  La livraison est-elle gratuite ?
+OK    g03 [fr->fr] faits 1/1       cité        4.7 s  Puis-je retourner une crème que j'ai déjà ouverte ?
+RATÉ  g04 [fr->fr] faits 1/2       cité        4.5 s  Mon colis est arrivé cassé, que faire ?
+        réponse : "Si votre colis est arrivé cassé, contactez le service client de Biolia à l'adresse contact@biolia.ma avec votre numéro de commande. Nous le remplaçons gratuitement dans les 7 jours [1]."
+OK    g05 [fr->fr] faits 1/1       cité        4.8 s  Jusqu'à quel montant peut-on payer en espèces ?
+RATÉ  g06 [fr->?] faits 0/1       cité        4.0 s  Est-ce que vous gardez mes informations de carte bancaire ?
+        réponse : '[1]'
+OK    g07 [fr->fr] faits 1/1       cité        4.4 s  Combien de points je gagne avec un achat de 200 DH ?
+OK    g08 [fr->fr] faits 1/1       cité        3.8 s  Combien de temps une carte cadeau reste-t-elle valable ?
+RATÉ  g09 [fr->fr] faits 0/1       cité        5.7 s  L'huile d'argan pour la cuisine est-elle bio ?
+        réponse : "[2] Cette huile d'argan cosmétique bio est certifiée bio. Elle provient d'une coopérative de femmes de la région d'Essaouira."
+RATÉ  g10 [ar->ar] faits 1/2       cité        4.4 s  متى يصل الطلب إلى مراكش؟
+        réponse : '[1] التوصيل مجاني ابتداءً من 300 درهم.'
+RATÉ  g11 [ar->ar] faits 0/1       cité        4.9 s  هل يمكنني إرجاع منتج مفتوح؟
+        réponse : 'نعم، يمكنك إرجاع المنتج المفتوح، ولكن يجب أن يكون في حالة جيدة ولم يتم استخدامه. يرجى الاتصال بنا على contact@biolia.ma مع صورة للمنتج لكي نقوم بإعادته أو نقدم استبدالًا. [1]'
+OK    g12 [ar->ar] faits 1/1       cité        4.4 s  كم ثمن الصابون البلدي؟
+OK    g13 [ar->ar] faits 2/2       cité        6.6 s  ما هي مكونات أملو؟
+OK    g14 [en->en] faits 1/1       cité        3.9 s  Who pays the customs fees?
+OK    g15 [en->en] faits 1/1       cité        4.3 s  How much does the beldi soap cost?
+OK    g16 [en->en] faits 1/1       cité        3.8 s  What is the minimum order for professional customers?
+OK    g17 [fr->fr] refus détecté   cité        3.9 s  Vendez-vous des téléphones portables ?
+RATÉ  g18 [en->?] refus manquant  cité        3.9 s  Do you have a physical store in Paris?
+        réponse : '[1]'
+OK    g19 [ar->ar] refus détecté   cité        4.8 s  هل تبيعون الملابس؟
+
+           n  exactes  citées  langue   durée
+global    19     0.63    1.00    0.89    4.7s
+ar         5     0.60    1.00    1.00    5.0s
+en         4     0.75    1.00    0.75    4.0s
+fr        10     0.60    1.00    0.90    4.9s

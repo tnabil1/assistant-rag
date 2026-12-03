@@ -2,14 +2,15 @@
 
 from collections.abc import Sequence
 
+import pytest
+from docflow.modeles import Chunk
+
 from assistant_rag.generation import (
     Message,
     construire_messages,
     extraire_citations,
     repondre,
 )
-from docflow.modeles import Chunk
-
 from assistant_rag.index import Mode, ResultatRecherche
 
 
@@ -35,15 +36,32 @@ class FauxGenerateur:
 
 
 def test_construire_messages_numerote_les_passages() -> None:
-    messages = construire_messages(
-        "Délai ?", [passage("a.md", "48 h"), passage("b.md", "14 jours")]
-    )
+    messages = construire_messages("Délai ?", [passage("a.md", "48 h"), passage("b.md", "14 j")])
 
     assert messages[0]["role"] == "system"
     contenu = messages[1]["content"]
     assert "[1] (source : a.md)" in contenu
     assert "[2] (source : b.md)" in contenu
-    assert contenu.endswith("Question : Délai ?")
+    assert "Question : Délai ?" in contenu
+
+
+def test_v1_ne_precise_pas_la_langue() -> None:
+    messages = construire_messages("Délai ?", [passage("a.md", "48 h")], version="v1")
+    assert messages[1]["content"].endswith("Question : Délai ?")
+
+
+def test_v3_precise_la_langue_de_la_question() -> None:
+    passages = [passage("a.md", "48 h")]
+    anglais = construire_messages("Who pays the customs fees?", passages, version="v3")
+    arabe = construire_messages("كم ثمن التوصيل؟", passages, version="v3")
+
+    assert anglais[1]["content"].endswith("Answer in English.")
+    assert arabe[1]["content"].endswith("أجب باللغة العربية.")
+
+
+def test_version_de_prompt_inconnue() -> None:
+    with pytest.raises(ValueError, match="inconnue"):
+        construire_messages("Délai ?", [], version="v99")
 
 
 def test_extraire_citations_separe_valides_et_inventees() -> None:

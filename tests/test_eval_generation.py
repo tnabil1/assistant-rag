@@ -82,3 +82,9 @@ def test_charger_cas(tmp_path: Path) -> None:
     cas = charger_cas(fichier)
     assert cas[0].faits == (("a", "b"), ("c",))
     assert cas[1].refus
+
+
+def test_contient_accepte_la_conjonction_arabe_collee() -> None:
+    texte = normaliser("مكون من اللوز المحمص والعسل.")
+    assert contient(texte, "العسل")
+    assert contient(texte, "اللوز")

@@ -1,30 +1,42 @@
 """Évaluation des réponses générées : faits attendus, citations, langue et refus."""
 
 import json
-import re
 import time
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from assistant_rag.generation import Generateur, repondre
+from assistant_rag.generation import VERSION_PAR_DEFAUT, Generateur, repondre
 from assistant_rag.index import Mode, Recherchable
+from assistant_rag.langues import detecter_langue
 from assistant_rag.lexical import tokeniser
 
 CHIFFRES_ARABES = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
-LETTRE_ARABE = re.compile(r"[\u0600-\u06FF]")
 PREFIXES_ARABES = ("", "و")
-MOTS_FR = frozenset(
-    {"le", "la", "les", "de", "des", "du", "est", "vous", "et", "pour", "une", "sont", "votre"}
-)
-MOTS_EN = frozenset({"the", "is", "you", "to", "and", "of", "are", "for", "your", "can", "we"})
 MARQUEURS_REFUS = frozenset(
     {
-        "pas", "aucun", "aucune", "contacter", "contactez",
-        "not", "no", "sorry", "unfortunately", "contact",
-        "لا", "ليس", "لسنا", "لست", "غير", "عذرا", "اسف", "للاسف",
+        "pas",
+        "aucun",
+        "aucune",
+        "contacter",
+        "contactez",
+        "not",
+        "no",
+        "sorry",
+        "unfortunately",
+        "contact",
+        "لا",
+        "ليس",
+        "لسنا",
+        "لست",
+        "غير",
+        "عذرا",
+        "اسف",
+        "للاسف",
     }
 )
+
+__all__ = ["detecter_langue"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -86,17 +98,6 @@ def contient(texte_normalise: str, fait: str) -> bool:
     return any(f" {prefixe}{fait_normalise}" in texte_normalise for prefixe in PREFIXES_ARABES)
 
 
-def detecter_langue(texte: str) -> str:
-    """La langue probable d'une réponse : 'ar', 'fr' ou 'en'."""
-    nb_lettres = sum(1 for c in texte if c.isalpha())
-    if nb_lettres == 0:
-        return "?"
-    if len(LETTRE_ARABE.findall(texte)) / nb_lettres > 0.5:
-        return "ar"
-    mots = set(tokeniser(texte))
-    return "fr" if len(mots & MOTS_FR) >= len(mots & MOTS_EN) else "en"
-
-
 def charger_cas(chemin: Path) -> list[CasGeneration]:
     """Lit un fichier JSONL de cas d'évaluation de la génération."""
     cas: list[CasGeneration] = []
@@ -129,10 +130,19 @@ def evaluer_cas(
     k: int = 3,
     mode: Mode = Mode.HYBRIDE,
     reranker: bool = True,
+    version_prompt: str = VERSION_PAR_DEFAUT,
 ) -> ResultatGeneration:
     """Génère la réponse à un cas et vérifie faits, citations, langue et refus."""
     debut = time.perf_counter()
-    reponse = repondre(index, cas.question, generateur, k=k, mode=mode, reranker=reranker)
+    reponse = repondre(
+        index,
+        cas.question,
+        generateur,
+        k=k,
+        mode=mode,
+        reranker=reranker,
+        version_prompt=version_prompt,
+    )
     duree = time.perf_counter() - debut
 
     texte = normaliser(reponse.texte)

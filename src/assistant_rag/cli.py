@@ -11,7 +11,7 @@ import psycopg
 import typer
 
 from assistant_rag import eval_generation, evaluation
-from assistant_rag.generation import GenerateurOllama, repondre
+from assistant_rag.generation import PROMPTS, VERSION_PAR_DEFAUT, GenerateurOllama, repondre
 from assistant_rag.index import Mode
 from assistant_rag.indexation import indexer_dossier
 from assistant_rag.recherche import IndexPostgres
@@ -30,6 +30,8 @@ OptionReranker = Annotated[
         "--reranker/--sans-reranker", help="Réordonne les candidats avec le cross-encodeur."
     ),
 ]
+OptionModele = Annotated[str | None, typer.Option(help="Modèle Ollama à utiliser.")]
+OptionPrompt = Annotated[str, typer.Option(help=f"Version du prompt ({', '.join(PROMPTS)}).")]
 MESSAGE_LLM_INJOIGNABLE = (
     "Erreur : le LLM est injoignable ou le modèle est absent. "
     "Lancez « docker compose up -d » et téléchargez le modèle."
@@ -54,6 +56,14 @@ def ouvrir_index(conn: Connexion) -> IndexPostgres:
     except ValueError as erreur:
         typer.echo(f"Erreur : {erreur}", err=True)
         raise typer.Exit(1) from erreur
+
+
+def verifier_prompt(version: str) -> None:
+    """Refuse une version de prompt inconnue avant de lancer le moindre calcul."""
+    if version not in PROMPTS:
+        raise typer.BadParameter(
+            f"version inconnue (connues : {', '.join(PROMPTS)}).", param_hint="--prompt"
+        )
 
 
 @app.command()
@@ -108,15 +118,23 @@ def demander(
     k: Annotated[int, typer.Option("-k", help="Nombre de passages fournis au LLM.", min=1)] = 3,
     mode: OptionMode = Mode.HYBRIDE,
     reranker: OptionReranker = True,
-    modele: Annotated[str | None, typer.Option(help="Modèle Ollama à utiliser.")] = None,
+    modele: OptionModele = None,
+    prompt: OptionPrompt = VERSION_PAR_DEFAUT,
 ) -> None:
     """Répond à la question d'un client à partir des documents, en citant les sources."""
+    verifier_prompt(prompt)
     debut = time.perf_counter()
     with ouvrir_connexion() as conn:
         index = ouvrir_index(conn)
         try:
             reponse = repondre(
-                index, question, GenerateurOllama(modele=modele), k=k, mode=mode, reranker=reranker
+                index,
+                question,
+                GenerateurOllama(modele=modele),
+                k=k,
+                mode=mode,
+                reranker=reranker,
+                version_prompt=prompt,
             )
         except httpx.HTTPError as erreur:
             typer.echo(MESSAGE_LLM_INJOIGNABLE, err=True)
@@ -184,15 +202,17 @@ def evaluer_reponses(
     fichier: Annotated[
         Path, typer.Option(help="Fichier JSONL des cas.", exists=True, dir_okay=False)
     ] = Path("eval/generation.jsonl"),
-    modele: Annotated[str | None, typer.Option(help="Modèle Ollama à utiliser.")] = None,
+    modele: OptionModele = None,
+    prompt: OptionPrompt = VERSION_PAR_DEFAUT,
     k: Annotated[int, typer.Option("-k", help="Nombre de passages fournis au LLM.", min=1)] = 3,
     mode: OptionMode = Mode.HYBRIDE,
     reranker: OptionReranker = True,
 ) -> None:
     """Mesure la qualité des réponses générées : faits, citations, langue et refus."""
+    verifier_prompt(prompt)
     tous_les_cas = eval_generation.charger_cas(fichier)
     generateur = GenerateurOllama(modele=modele)
-    typer.echo(f"Modèle : {generateur.modele}\n")
+    typer.echo(f"Modèle : {generateur.modele}, prompt : {prompt}\n")
 
     resultats: list[eval_generation.ResultatGeneration] = []
     with ouvrir_connexion() as conn:
@@ -200,7 +220,13 @@ def evaluer_reponses(
         for cas in tous_les_cas:
             try:
                 r = eval_generation.evaluer_cas(
-                    index, cas, generateur, k=k, mode=mode, reranker=reranker
+                    index,
+                    cas,
+                    generateur,
+                    k=k,
+                    mode=mode,
+                    reranker=reranker,
+                    version_prompt=prompt,
                 )
             except httpx.HTTPError as erreur:
                 typer.echo(MESSAGE_LLM_INJOIGNABLE, err=True)
