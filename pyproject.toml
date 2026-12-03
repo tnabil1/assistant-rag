@@ -23,8 +23,8 @@ requires = ["uv_build>=0.13.7,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv.sources]
-docflow = { git = "https://github.com/tnabil1/docflow", rev = "v0.1.0" }
 torch = [{ index = "pytorch-cpu" }]
+docflow = { git = "https://github.com/tnabil1/docflow", rev = "v0.1.1" }
 
 [dependency-groups]
 dev = [

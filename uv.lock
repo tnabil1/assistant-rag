@@ -61,7 +61,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "docflow", git = "https://github.com/tnabil1/docflow?rev=v0.1.0" },
+    { name = "docflow", git = "https://github.com/tnabil1/docflow?rev=v0.1.1" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "sentence-transformers", specifier = ">=6.3.0" },
     { name = "torch", specifier = ">=2.15.0", index = "https://download.pytorch.org/whl/cpu" },
@@ -182,7 +182,7 @@ wheels = [
 [[package]]
 name = "docflow"
 version = "0.1.0"
-source = { git = "https://github.com/tnabil1/docflow?rev=v0.1.0#fc8c3cf1f8b3c056b9463843a88db57aab3eb750" }
+source = { git = "https://github.com/tnabil1/docflow?rev=v0.1.1#6634fbe68020dff298d8b058fdc1de00cf73f6ed" }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "typer" },
