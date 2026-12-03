@@ -2,7 +2,7 @@
 {"id": "q02", "langue": "fr", "question": "La livraison est-elle gratuite ?", "pertinents": ["fr/livraison.md", "ar/livraison.md", "en/international-shipping.md"]}
 {"id": "q03", "langue": "fr", "question": "Puis-je retourner une crème que j'ai déjà ouverte ?", "pertinents": ["fr/retours.md"]}
 {"id": "q04", "langue": "fr", "question": "Mon colis est arrivé cassé, que faire ?", "pertinents": ["fr/retours.md"]}
-{"id": "q05", "langue": "fr", "question": "Quand serai-je remboursé ?", "pertinents": ["fr/retours.md"]}
+{"id": "q05", "langue": "fr", "question": "Quand serai-je remboursé ?", "pertinents": ["fr/retours.md", "fr/annulation.md"]}
 {"id": "q06", "langue": "fr", "question": "J'ai payé à la livraison, comment se passe le remboursement ?", "pertinents": ["fr/retours.md"]}
 {"id": "q07", "langue": "fr", "question": "Jusqu'à quel montant peut-on payer en espèces ?", "pertinents": ["fr/paiement.md"]}
 {"id": "q08", "langue": "fr", "question": "Est-ce que vous gardez mes informations de carte bancaire ?", "pertinents": ["fr/paiement.md"]}
@@ -17,5 +17,12 @@
 {"id": "q17", "langue": "ar", "question": "ما هي طرق الأداء المتاحة؟", "pertinents": ["fr/paiement.md"]}
 {"id": "q18", "langue": "en", "question": "Do you deliver to Belgium?", "pertinents": ["en/international-shipping.md"]}
 {"id": "q19", "langue": "en", "question": "Who pays the customs fees?", "pertinents": ["en/international-shipping.md"]}
-{"id": "q20", "langue": "en", "question": "Is your argan oil organic?", "pertinents": ["fr/huile-argan.md"]}
+{"id": "q20", "langue": "en", "question": "Is your argan oil organic?", "pertinents": ["fr/huile-argan.md", "fr/huile-argan-alimentaire.md"]}
 {"id": "q21", "langue": "en", "question": "How much does the beldi soap cost?", "pertinents": ["ar/sabun-beldi.md"]}
+{"id": "q22", "langue": "fr", "question": "Puis-je annuler ma commande après l'avoir passée ?", "pertinents": ["fr/annulation.md"]}
+{"id": "q23", "langue": "fr", "question": "Ma commande n'est toujours pas arrivée après 10 jours", "pertinents": ["fr/suivi-commande.md"]}
+{"id": "q24", "langue": "fr", "question": "Combien de temps une carte cadeau reste-t-elle valable ?", "pertinents": ["fr/cartes-cadeaux.md"]}
+{"id": "q25", "langue": "ar", "question": "ما هي مكونات أملو؟", "pertinents": ["ar/amlou.md"]}
+{"id": "q26", "langue": "en", "question": "What is the minimum order for professional customers?", "pertinents": ["en/wholesale.md"]}
+{"id": "q27", "langue": "fr", "question": "Comment joindre le service client par WhatsApp ?", "pertinents": ["fr/contact.md"]}
+{"id": "q28", "langue": "fr", "question": "L'huile d'argan pour la cuisine est-elle bio ?", "pertinents": ["fr/huile-argan-alimentaire.md"]}
