@@ -1,11 +1,13 @@
 """Interface en ligne de commande de l'assistant."""
 
+from collections import defaultdict
 from importlib import metadata
 from pathlib import Path
 from typing import Annotated
 
 import typer
 
+from assistant_rag import evaluation
 from assistant_rag.index import IndexMemoire
 
 app = typer.Typer(
@@ -28,6 +30,41 @@ def chercher(
         c = resultat.chunk
         apercu = c.texte[:120].replace("\n", " ")
         typer.echo(f"{rang}. [{resultat.score:.3f}] {c.source}\n   {apercu}...\n")
+
+
+@app.command()
+def evaluer(
+    questions: Annotated[
+        Path, typer.Option(help="Fichier JSONL des questions.", exists=True, dir_okay=False)
+    ] = Path("eval/questions.jsonl"),
+    corpus: Annotated[
+        Path, typer.Option(help="Dossier des documents.", exists=True, file_okay=False)
+    ] = Path("corpus"),
+    k: Annotated[int, typer.Option("-k", help="Nombre de documents pris en compte.", min=1)] = 3,
+) -> None:
+    """Mesure la qualité de la recherche sur le jeu de questions de référence."""
+    jeu = evaluation.charger_questions(questions)
+    index = IndexMemoire.depuis_dossier(corpus)
+    resultats = evaluation.evaluer(index, jeu, k=k)
+
+    for r in resultats:
+        marque = "OK   " if r.hit else "RATÉ "
+        rang = f"rang {round(1 / r.rr)}" if r.rr else "absent"
+        typer.echo(
+            f"{marque} {r.question.identifiant} [{r.question.langue}] {rang:<8} {r.question.texte}"
+        )
+        if not r.hit:
+            typer.echo(f"        attendu : {', '.join(sorted(r.question.pertinents))}")
+            typer.echo(f"        obtenu  : {', '.join(r.classement[:k])}")
+
+    par_langue: defaultdict[str, list[evaluation.ResultatQuestion]] = defaultdict(list)
+    for r in resultats:
+        par_langue[r.question.langue].append(r)
+
+    typer.echo(f"\n{'':8} {'n':>3} {f'hit@{k}':>7} {f'recall@{k}':>9} {'MRR':>6}")
+    for nom, groupe in [("global", resultats), *sorted(par_langue.items())]:
+        hit, recall, mrr = evaluation.moyennes(groupe)
+        typer.echo(f"{nom:<8} {len(groupe):>3} {hit:>7.2f} {recall:>9.2f} {mrr:>6.2f}")
 
 
 @app.command()

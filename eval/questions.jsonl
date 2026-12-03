@@ -1,0 +1,21 @@
+{"id": "q01", "langue": "fr", "question": "Quel est le délai de livraison à Rabat ?", "pertinents": ["fr/livraison.md", "ar/livraison.md"]}
+{"id": "q02", "langue": "fr", "question": "La livraison est-elle gratuite ?", "pertinents": ["fr/livraison.md", "ar/livraison.md", "en/international-shipping.md"]}
+{"id": "q03", "langue": "fr", "question": "Puis-je retourner une crème que j'ai déjà ouverte ?", "pertinents": ["fr/retours.md"]}
+{"id": "q04", "langue": "fr", "question": "Mon colis est arrivé cassé, que faire ?", "pertinents": ["fr/retours.md"]}
+{"id": "q05", "langue": "fr", "question": "Quand serai-je remboursé ?", "pertinents": ["fr/retours.md"]}
+{"id": "q06", "langue": "fr", "question": "J'ai payé à la livraison, comment se passe le remboursement ?", "pertinents": ["fr/retours.md"]}
+{"id": "q07", "langue": "fr", "question": "Jusqu'à quel montant peut-on payer en espèces ?", "pertinents": ["fr/paiement.md"]}
+{"id": "q08", "langue": "fr", "question": "Est-ce que vous gardez mes informations de carte bancaire ?", "pertinents": ["fr/paiement.md"]}
+{"id": "q09", "langue": "fr", "question": "Comment appliquer l'huile d'argan sur le visage ?", "pertinents": ["fr/huile-argan.md"]}
+{"id": "q10", "langue": "fr", "question": "Le lien pour changer mon mot de passe ne marche plus", "pertinents": ["fr/compte.md"]}
+{"id": "q11", "langue": "fr", "question": "Comment supprimer mon compte ?", "pertinents": ["fr/compte.md"]}
+{"id": "q12", "langue": "fr", "question": "Combien de points je gagne avec un achat de 200 DH ?", "pertinents": ["fr/fidelite.html"]}
+{"id": "q13", "langue": "fr", "question": "Puis-je utiliser mon bon d'achat avec un code promo ?", "pertinents": ["fr/fidelite.html"]}
+{"id": "q14", "langue": "ar", "question": "متى يصل الطلب إلى مراكش؟", "pertinents": ["ar/livraison.md", "fr/livraison.md"]}
+{"id": "q15", "langue": "ar", "question": "كيف أستعمل الصابون البلدي؟", "pertinents": ["ar/sabun-beldi.md"]}
+{"id": "q16", "langue": "ar", "question": "هل يمكنني إرجاع منتج مفتوح؟", "pertinents": ["fr/retours.md"]}
+{"id": "q17", "langue": "ar", "question": "ما هي طرق الأداء المتاحة؟", "pertinents": ["fr/paiement.md"]}
+{"id": "q18", "langue": "en", "question": "Do you deliver to Belgium?", "pertinents": ["en/international-shipping.md"]}
+{"id": "q19", "langue": "en", "question": "Who pays the customs fees?", "pertinents": ["en/international-shipping.md"]}
+{"id": "q20", "langue": "en", "question": "Is your argan oil organic?", "pertinents": ["fr/huile-argan.md"]}
+{"id": "q21", "langue": "en", "question": "How much does the beldi soap cost?", "pertinents": ["ar/sabun-beldi.md"]}
