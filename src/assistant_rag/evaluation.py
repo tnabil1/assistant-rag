@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from assistant_rag.index import IndexMemoire, Mode, ResultatRecherche
+from assistant_rag.reranking import rechercher_et_reordonner
 
 
 @dataclass(frozen=True, slots=True)
@@ -77,11 +78,18 @@ def evaluer(
     k: int = 3,
     profondeur: int = 20,
     mode: Mode = Mode.DENSE,
+    reranker: bool = False,
 ) -> list[ResultatQuestion]:
     """Pose chaque question à l'index et calcule ses métriques."""
     resultats: list[ResultatQuestion] = []
     for q in questions:
-        classement = classer_documents(index.rechercher(q.texte, k=profondeur, mode=mode))
+        if reranker:
+            trouves = rechercher_et_reordonner(
+                index, q.texte, k=profondeur, mode=mode, nb_candidats=profondeur
+            )
+        else:
+            trouves = index.rechercher(q.texte, k=profondeur, mode=mode)
+        classement = classer_documents(trouves)
         resultats.append(
             ResultatQuestion(
                 question=q,

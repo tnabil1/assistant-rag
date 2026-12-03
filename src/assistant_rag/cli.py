@@ -1,5 +1,6 @@
 """Interface en ligne de commande de l'assistant."""
 
+import time
 from collections import defaultdict
 from importlib import metadata
 from pathlib import Path
@@ -9,6 +10,7 @@ import typer
 
 from assistant_rag import evaluation
 from assistant_rag.index import IndexMemoire, Mode
+from assistant_rag.reranking import rechercher_et_reordonner
 
 app = typer.Typer(
     help="Assistant RAG multilingue pour la boutique Biolia.",
@@ -22,12 +24,20 @@ def chercher(
     corpus: Annotated[
         Path, typer.Option(help="Dossier des documents.", exists=True, file_okay=False)
     ] = Path("corpus"),
-    mode: Annotated[Mode, typer.Option(help="Mode de recherche.")] = Mode.DENSE,
     k: Annotated[int, typer.Option("-k", help="Nombre de passages renvoyés.", min=1)] = 3,
+    mode: Annotated[Mode, typer.Option(help="Mode de recherche.")] = Mode.DENSE,
+    reranker: Annotated[
+        bool, typer.Option("--reranker", help="Réordonne les candidats avec le cross-encodeur.")
+    ] = False,
 ) -> None:
-    """Renvoie les passages les plus proches de la question, par le sens."""
+    """Renvoie les passages les plus pertinents pour la question."""
     index = IndexMemoire.depuis_dossier(corpus)
-    for rang, resultat in enumerate(index.rechercher(question, k=k), start=1):
+    if reranker:
+        resultats = rechercher_et_reordonner(index, question, k=k, mode=mode)
+    else:
+        resultats = index.rechercher(question, k=k, mode=mode)
+
+    for rang, resultat in enumerate(resultats, start=1):
         c = resultat.chunk
         apercu = c.texte[:120].replace("\n", " ")
         typer.echo(f"{rang}. [{resultat.score:.3f}] {c.source}\n   {apercu}...\n")
@@ -41,14 +51,21 @@ def evaluer(
     corpus: Annotated[
         Path, typer.Option(help="Dossier des documents.", exists=True, file_okay=False)
     ] = Path("corpus"),
-    mode: Annotated[Mode, typer.Option(help="Mode de recherche.")] = Mode.DENSE,
     k: Annotated[int, typer.Option("-k", help="Nombre de documents pris en compte.", min=1)] = 3,
+    mode: Annotated[Mode, typer.Option(help="Mode de recherche.")] = Mode.DENSE,
+    reranker: Annotated[
+        bool, typer.Option("--reranker", help="Réordonne les candidats avec le cross-encodeur.")
+    ] = False,
 ) -> None:
     """Mesure la qualité de la recherche sur le jeu de questions de référence."""
     jeu = evaluation.charger_questions(questions)
     index = IndexMemoire.depuis_dossier(corpus)
-    resultats = evaluation.evaluer(index, jeu, k=k, mode=mode)
-    typer.echo(f"Mode : {mode}\n")
+
+    debut = time.perf_counter()
+    resultats = evaluation.evaluer(index, jeu, k=k, mode=mode, reranker=reranker)
+    duree = time.perf_counter() - debut
+
+    typer.echo(f"Mode : {mode}{' + reranker' if reranker else ''}\n")
 
     for r in resultats:
         marque = "OK   " if r.hit else "RATÉ "
@@ -68,6 +85,10 @@ def evaluer(
     for nom, groupe in [("global", resultats), *sorted(par_langue.items())]:
         hit, recall, mrr = evaluation.moyennes(groupe)
         typer.echo(f"{nom:<8} {len(groupe):>3} {hit:>7.2f} {recall:>9.2f} {mrr:>6.2f}")
+
+    typer.echo(
+        f"\nDurée : {duree:.1f} s pour {len(jeu)} questions ({duree / len(jeu):.2f} s par question)"
+    )
 
 
 @app.command()

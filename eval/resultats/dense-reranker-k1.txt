@@ -1,0 +1,40 @@
+Mode : dense + reranker
+
+OK    q01 [fr] rang 1   Quel est le délai de livraison à Rabat ?
+OK    q02 [fr] rang 1   La livraison est-elle gratuite ?
+OK    q03 [fr] rang 1   Puis-je retourner une crème que j'ai déjà ouverte ?
+OK    q04 [fr] rang 1   Mon colis est arrivé cassé, que faire ?
+OK    q05 [fr] rang 1   Quand serai-je remboursé ?
+OK    q06 [fr] rang 1   J'ai payé à la livraison, comment se passe le remboursement ?
+OK    q07 [fr] rang 1   Jusqu'à quel montant peut-on payer en espèces ?
+OK    q08 [fr] rang 1   Est-ce que vous gardez mes informations de carte bancaire ?
+OK    q09 [fr] rang 1   Comment appliquer l'huile d'argan sur le visage ?
+OK    q10 [fr] rang 1   Le lien pour changer mon mot de passe ne marche plus
+OK    q11 [fr] rang 1   Comment supprimer mon compte ?
+OK    q12 [fr] rang 1   Combien de points je gagne avec un achat de 200 DH ?
+OK    q13 [fr] rang 1   Puis-je utiliser mon bon d'achat avec un code promo ?
+OK    q14 [ar] rang 1   متى يصل الطلب إلى مراكش؟
+OK    q15 [ar] rang 1   كيف أستعمل الصابون البلدي؟
+OK    q16 [ar] rang 1   هل يمكنني إرجاع منتج مفتوح؟
+OK    q17 [ar] rang 1   ما هي طرق الأداء المتاحة؟
+OK    q18 [en] rang 1   Do you deliver to Belgium?
+OK    q19 [en] rang 1   Who pays the customs fees?
+OK    q20 [en] rang 1   Is your argan oil organic?
+RATÉ  q21 [en] rang 2   How much does the beldi soap cost?
+        attendu : ar/sabun-beldi.md
+        obtenu  : fr/coffret-hammam.md
+OK    q22 [fr] rang 1   Puis-je annuler ma commande après l'avoir passée ?
+OK    q23 [fr] rang 1   Ma commande n'est toujours pas arrivée après 10 jours
+OK    q24 [fr] rang 1   Combien de temps une carte cadeau reste-t-elle valable ?
+OK    q25 [ar] rang 1   ما هي مكونات أملو؟
+OK    q26 [en] rang 1   What is the minimum order for professional customers?
+OK    q27 [fr] rang 1   Comment joindre le service client par WhatsApp ?
+OK    q28 [fr] rang 1   L'huile d'argan pour la cuisine est-elle bio ?
+
+           n   hit@1  recall@1    MRR
+global    28    0.96      0.87   0.98
+ar         5    1.00      0.90   1.00
+en         5    0.80      0.70   0.90
+fr        18    1.00      0.91   1.00
+
+Durée : 51.1 s pour 28 questions (1.82 s par question)
