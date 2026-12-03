@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from assistant_rag.index import IndexMemoire, Mode, ResultatRecherche
+from assistant_rag.index import Mode, Recherchable, ResultatRecherche
 from assistant_rag.reranking import rechercher_et_reordonner
 
 
@@ -73,7 +73,7 @@ def reciprocal_rank(classement: Sequence[str], pertinents: frozenset[str]) -> fl
 
 
 def evaluer(
-    index: IndexMemoire,
+    index: Recherchable,
     questions: Sequence[Question],
     k: int = 3,
     profondeur: int = 20,

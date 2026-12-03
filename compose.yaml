@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: biolia
+      POSTGRES_PASSWORD: biolia
+      POSTGRES_DB: biolia
+    ports:
+      - "5432:5432"
+    volumes:
+      - donnees-postgres:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U biolia -d biolia"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  donnees-postgres:

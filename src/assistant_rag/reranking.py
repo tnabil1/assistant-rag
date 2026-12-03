@@ -6,7 +6,7 @@ from functools import cache
 import numpy as np
 from sentence_transformers import CrossEncoder
 
-from assistant_rag.index import IndexMemoire, Mode, ResultatRecherche
+from assistant_rag.index import Mode, Recherchable, ResultatRecherche
 
 MODELE_RERANKER = "BAAI/bge-reranker-v2-m3"
 
@@ -30,7 +30,7 @@ def reordonner(question: str, candidats: Sequence[ResultatRecherche]) -> list[Re
 
 
 def rechercher_et_reordonner(
-    index: IndexMemoire,
+    index: Recherchable,
     question: str,
     k: int = 3,
     mode: Mode = Mode.HYBRIDE,

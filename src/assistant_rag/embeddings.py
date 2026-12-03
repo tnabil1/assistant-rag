@@ -7,6 +7,7 @@ from numpy.typing import NDArray
 from sentence_transformers import SentenceTransformer
 
 MODELE = "intfloat/multilingual-e5-small"
+DIMENSION = 384
 
 Vecteurs = NDArray[np.float32]
 
@@ -19,6 +20,8 @@ def charger_modele(nom: str = MODELE) -> SentenceTransformer:
 
 def encoder_passages(textes: list[str]) -> Vecteurs:
     """Embeddings normalisés des passages du corpus."""
+    if not textes:
+        return np.zeros((0, DIMENSION), dtype=np.float32)
     modele = charger_modele()
     vecteurs = modele.encode(
         [f"passage: {t}" for t in textes],

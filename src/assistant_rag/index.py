@@ -4,7 +4,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
-from typing import Any, Self
+from typing import Any, Protocol, Self
 
 import numpy as np
 from docflow.modeles import Chunk
@@ -33,8 +33,16 @@ class ResultatRecherche:
     score: float
 
 
+class Recherchable(Protocol):
+    """Tout objet capable de chercher des passages pour une question."""
+
+    def rechercher(
+        self, question: str, k: int = 3, mode: Mode = Mode.DENSE
+    ) -> list[ResultatRecherche]: ...
+
+
 def fusion_rrf(listes_scores: Sequence[NDArray[Any]], k: int = K_RRF) -> NDArray[np.float64]:
-    """Fusionne plusieurs classements par Reciprocal Rank Fusion."""
+    """Fusionne plusieurs classements complets par Reciprocal Rank Fusion."""
     total = np.zeros(len(listes_scores[0]), dtype=np.float64)
     for scores in listes_scores:
         rangs = np.empty(len(scores), dtype=np.int64)
@@ -44,7 +52,7 @@ def fusion_rrf(listes_scores: Sequence[NDArray[Any]], k: int = K_RRF) -> NDArray
 
 
 class IndexMemoire:
-    """Garde les chunks, leurs vecteurs et un index BM25."""
+    """Garde les chunks, leurs vecteurs et un index BM25 en mémoire."""
 
     def __init__(self, chunks: list[Chunk], vecteurs: Vecteurs) -> None:
         if len(chunks) != len(vecteurs):
