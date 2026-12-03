@@ -1,0 +1,50 @@
+Mode : lexical
+
+OK    q01 [fr] rang 1   Quel est le délai de livraison à Rabat ?
+OK    q02 [fr] rang 1   La livraison est-elle gratuite ?
+RATÉ  q03 [fr] rang 4   Puis-je retourner une crème que j'ai déjà ouverte ?
+        attendu : fr/retours.md
+        obtenu  : fr/codes-promo.md
+RATÉ  q04 [fr] rang 2   Mon colis est arrivé cassé, que faire ?
+        attendu : fr/retours.md
+        obtenu  : fr/annulation.md
+RATÉ  q05 [fr] rang 6   Quand serai-je remboursé ?
+        attendu : fr/annulation.md, fr/retours.md
+        obtenu  : ar/amlou.md
+OK    q06 [fr] rang 1   J'ai payé à la livraison, comment se passe le remboursement ?
+OK    q07 [fr] rang 1   Jusqu'à quel montant peut-on payer en espèces ?
+OK    q08 [fr] rang 1   Est-ce que vous gardez mes informations de carte bancaire ?
+OK    q09 [fr] rang 1   Comment appliquer l'huile d'argan sur le visage ?
+OK    q10 [fr] rang 1   Le lien pour changer mon mot de passe ne marche plus
+OK    q11 [fr] rang 1   Comment supprimer mon compte ?
+OK    q12 [fr] rang 1   Combien de points je gagne avec un achat de 200 DH ?
+OK    q13 [fr] rang 1   Puis-je utiliser mon bon d'achat avec un code promo ?
+OK    q14 [ar] rang 1   متى يصل الطلب إلى مراكش؟
+OK    q15 [ar] rang 1   كيف أستعمل الصابون البلدي؟
+RATÉ  q16 [ar] rang 18  هل يمكنني إرجاع منتج مفتوح؟
+        attendu : fr/retours.md
+        obtenu  : ar/amlou.md
+RATÉ  q17 [ar] rang 17  ما هي طرق الأداء المتاحة؟
+        attendu : fr/paiement.md
+        obtenu  : ar/amlou.md
+OK    q18 [en] rang 1   Do you deliver to Belgium?
+OK    q19 [en] rang 1   Who pays the customs fees?
+RATÉ  q20 [en] rang 2   Is your argan oil organic?
+        attendu : fr/huile-argan-alimentaire.md, fr/huile-argan.md
+        obtenu  : en/wholesale.md
+RATÉ  q21 [en] rang 6   How much does the beldi soap cost?
+        attendu : ar/sabun-beldi.md
+        obtenu  : en/wholesale.md
+OK    q22 [fr] rang 1   Puis-je annuler ma commande après l'avoir passée ?
+OK    q23 [fr] rang 1   Ma commande n'est toujours pas arrivée après 10 jours
+OK    q24 [fr] rang 1   Combien de temps une carte cadeau reste-t-elle valable ?
+OK    q25 [ar] rang 1   ما هي مكونات أملو؟
+OK    q26 [en] rang 1   What is the minimum order for professional customers?
+OK    q27 [fr] rang 1   Comment joindre le service client par WhatsApp ?
+OK    q28 [fr] rang 1   L'huile d'argan pour la cuisine est-elle bio ?
+
+           n   hit@1  recall@1    MRR
+global    28    0.75      0.69   0.81
+ar         5    0.60      0.50   0.62
+en         5    0.60      0.60   0.73
+fr        18    0.83      0.77   0.88

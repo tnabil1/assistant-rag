@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from assistant_rag.index import IndexMemoire, ResultatRecherche
+from assistant_rag.index import IndexMemoire, Mode, ResultatRecherche
 
 
 @dataclass(frozen=True, slots=True)
@@ -72,12 +72,16 @@ def reciprocal_rank(classement: Sequence[str], pertinents: frozenset[str]) -> fl
 
 
 def evaluer(
-    index: IndexMemoire, questions: Sequence[Question], k: int = 3, profondeur: int = 20
+    index: IndexMemoire,
+    questions: Sequence[Question],
+    k: int = 3,
+    profondeur: int = 20,
+    mode: Mode = Mode.DENSE,
 ) -> list[ResultatQuestion]:
     """Pose chaque question à l'index et calcule ses métriques."""
     resultats: list[ResultatQuestion] = []
     for q in questions:
-        classement = classer_documents(index.rechercher(q.texte, k=profondeur))
+        classement = classer_documents(index.rechercher(q.texte, k=profondeur, mode=mode))
         resultats.append(
             ResultatQuestion(
                 question=q,

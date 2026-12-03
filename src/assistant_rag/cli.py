@@ -8,7 +8,7 @@ from typing import Annotated
 import typer
 
 from assistant_rag import evaluation
-from assistant_rag.index import IndexMemoire
+from assistant_rag.index import IndexMemoire, Mode
 
 app = typer.Typer(
     help="Assistant RAG multilingue pour la boutique Biolia.",
@@ -22,6 +22,7 @@ def chercher(
     corpus: Annotated[
         Path, typer.Option(help="Dossier des documents.", exists=True, file_okay=False)
     ] = Path("corpus"),
+    mode: Annotated[Mode, typer.Option(help="Mode de recherche.")] = Mode.DENSE,
     k: Annotated[int, typer.Option("-k", help="Nombre de passages renvoyés.", min=1)] = 3,
 ) -> None:
     """Renvoie les passages les plus proches de la question, par le sens."""
@@ -40,12 +41,14 @@ def evaluer(
     corpus: Annotated[
         Path, typer.Option(help="Dossier des documents.", exists=True, file_okay=False)
     ] = Path("corpus"),
+    mode: Annotated[Mode, typer.Option(help="Mode de recherche.")] = Mode.DENSE,
     k: Annotated[int, typer.Option("-k", help="Nombre de documents pris en compte.", min=1)] = 3,
 ) -> None:
     """Mesure la qualité de la recherche sur le jeu de questions de référence."""
     jeu = evaluation.charger_questions(questions)
     index = IndexMemoire.depuis_dossier(corpus)
-    resultats = evaluation.evaluer(index, jeu, k=k)
+    resultats = evaluation.evaluer(index, jeu, k=k, mode=mode)
+    typer.echo(f"Mode : {mode}\n")
 
     for r in resultats:
         marque = "OK   " if r.hit else "RATÉ "
