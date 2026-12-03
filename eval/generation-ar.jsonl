@@ -1,0 +1,5 @@
+{"id": "g10", "langue": "ar", "question": "متى يصل الطلب إلى مراكش؟", "faits": [["3"], ["5"]]}
+{"id": "g11", "langue": "ar", "question": "هل يمكنني إرجاع منتج مفتوح؟", "faits": [["لا"]], "interdits": ["نعم"]}
+{"id": "g12", "langue": "ar", "question": "كم ثمن الصابون البلدي؟", "faits": [["45"]]}
+{"id": "g13", "langue": "ar", "question": "ما هي مكونات أملو؟", "faits": [["اللوز", "لوز"], ["العسل", "عسل"]]}
+{"id": "g19", "langue": "ar", "question": "هل تبيعون الملابس؟", "refus": true}

@@ -1,0 +1,19 @@
+{"id": "g01", "langue": "fr", "question": "Quel est le délai de livraison à Rabat ?", "faits": [["48"]]}
+{"id": "g02", "langue": "fr", "question": "La livraison est-elle gratuite ?", "faits": [["300"]]}
+{"id": "g03", "langue": "fr", "question": "Puis-je retourner une crème que j'ai déjà ouverte ?", "faits": [["non", "pas", "ni"]], "interdits": ["oui"]}
+{"id": "g04", "langue": "fr", "question": "Mon colis est arrivé cassé, que faire ?", "faits": [["photo"], ["7"]]}
+{"id": "g05", "langue": "fr", "question": "Jusqu'à quel montant peut-on payer en espèces ?", "faits": [["2000", "2 000"]]}
+{"id": "g06", "langue": "fr", "question": "Est-ce que vous gardez mes informations de carte bancaire ?", "faits": [["jamais", "conserv", "pas"]]}
+{"id": "g07", "langue": "fr", "question": "Combien de points je gagne avec un achat de 200 DH ?", "faits": [["20"]]}
+{"id": "g08", "langue": "fr", "question": "Combien de temps une carte cadeau reste-t-elle valable ?", "faits": [["an", "12 mois"]]}
+{"id": "g09", "langue": "fr", "question": "L'huile d'argan pour la cuisine est-elle bio ?", "faits": [["non", "pas"]]}
+{"id": "g10", "langue": "ar", "question": "متى يصل الطلب إلى مراكش؟", "faits": [["3"], ["5"]]}
+{"id": "g11", "langue": "ar", "question": "هل يمكنني إرجاع منتج مفتوح؟", "faits": [["لا"]], "interdits": ["نعم"]}
+{"id": "g12", "langue": "ar", "question": "كم ثمن الصابون البلدي؟", "faits": [["45"]]}
+{"id": "g13", "langue": "ar", "question": "ما هي مكونات أملو؟", "faits": [["اللوز", "لوز"], ["العسل", "عسل"]]}
+{"id": "g14", "langue": "en", "question": "Who pays the customs fees?", "faits": [["customer", "you", "client"]]}
+{"id": "g15", "langue": "en", "question": "How much does the beldi soap cost?", "faits": [["45"]], "interdits": ["199"]}
+{"id": "g16", "langue": "en", "question": "What is the minimum order for professional customers?", "faits": [["3000", "3 000"]]}
+{"id": "g17", "langue": "fr", "question": "Vendez-vous des téléphones portables ?", "refus": true}
+{"id": "g18", "langue": "en", "question": "Do you have a physical store in Paris?", "refus": true}
+{"id": "g19", "langue": "ar", "question": "هل تبيعون الملابس؟", "refus": true}
