@@ -1,7 +1,7 @@
 [project]
 name = "assistant-rag"
 version = "0.1.0"
-description = "Add your description here"
+description = "Assistant RAG multilingue (français, arabe, anglais) pour une boutique en ligne."
 readme = "README.md"
 authors = [
     { name = "Touhami Nabil", email = "tr4p.nabil@gmail.com" }
@@ -9,10 +9,14 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "docflow",
+    "numpy>=2.5.5",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.15.0",
+    "typer>=0.29.3",
 ]
 
 [project.scripts]
-assistant-rag = "assistant_rag:main"
+assistant-rag = "assistant_rag.cli:app"
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
@@ -20,6 +24,7 @@ build-backend = "uv_build"
 
 [tool.uv.sources]
 docflow = { git = "https://github.com/tnabil1/docflow", rev = "v0.1.0" }
+torch = [{ index = "pytorch-cpu" }]
 
 [dependency-groups]
 dev = [
@@ -27,3 +32,26 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["pathlib.Path"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.mypy.overrides]]
+module = ["sentence_transformers.*"]
+ignore_missing_imports = true

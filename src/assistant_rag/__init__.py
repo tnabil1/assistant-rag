@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from assistant-rag!")
+"""Assistant RAG multilingue pour la boutique Biolia."""
