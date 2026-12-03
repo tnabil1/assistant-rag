@@ -13,26 +13,16 @@ from assistant_rag.lexical import tokeniser
 
 CHIFFRES_ARABES = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 LETTRE_ARABE = re.compile(r"[\u0600-\u06FF]")
+PREFIXES_ARABES = ("", "و")
 MOTS_FR = frozenset(
     {"le", "la", "les", "de", "des", "du", "est", "vous", "et", "pour", "une", "sont", "votre"}
 )
 MOTS_EN = frozenset({"the", "is", "you", "to", "and", "of", "are", "for", "your", "can", "we"})
 MARQUEURS_REFUS = frozenset(
     {
-        "pas",
-        "aucun",
-        "aucune",
-        "contacter",
-        "contactez",
-        "not",
-        "no",
-        "sorry",
-        "unfortunately",
-        "contact",
-        "لا",
-        "ليس",
-        "لسنا",
-        "غير",
+        "pas", "aucun", "aucune", "contacter", "contactez",
+        "not", "no", "sorry", "unfortunately", "contact",
+        "لا", "ليس", "لسنا", "لست", "غير", "عذرا", "اسف", "للاسف",
     }
 )
 
@@ -91,8 +81,9 @@ def normaliser(texte: str) -> str:
 
 
 def contient(texte_normalise: str, fait: str) -> bool:
-    """Vrai si un mot du texte commence par le fait (comparaison par préfixe de mot)."""
-    return normaliser(fait).rstrip() in texte_normalise
+    """Vrai si un mot du texte commence par le fait, éventuellement précédé du « و » arabe."""
+    fait_normalise = normaliser(fait).strip()
+    return any(f" {prefixe}{fait_normalise}" in texte_normalise for prefixe in PREFIXES_ARABES)
 
 
 def detecter_langue(texte: str) -> str:

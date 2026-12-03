@@ -1,0 +1,36 @@
+Modèle : qwen2.5:3b
+
+OK    g01 [fr->fr] faits 1/1       cité       12.2 s  Quel est le délai de livraison à Rabat ?
+OK    g02 [fr->fr] faits 1/1       cité        4.1 s  La livraison est-elle gratuite ?
+OK    g03 [fr->fr] faits 1/1       cité        4.0 s  Puis-je retourner une crème que j'ai déjà ouverte ?
+RATÉ  g04 [fr->fr] faits 0/2       cité        5.2 s  Mon colis est arrivé cassé, que faire ?
+        réponse : 'Vous devez contacter le service client en leur informant que votre colis est arrivé cassé avec votre numéro de commande [3]. Ils vous guideront sur la procédure à suivre, qui peut inclure la demande d'
+OK    g05 [fr->fr] faits 1/1       cité        4.9 s  Jusqu'à quel montant peut-on payer en espèces ?
+RATÉ  g06 [fr->fr] faits 0/1       cité        5.4 s  Est-ce que vous gardez mes informations de carte bancaire ?
+        réponse : "Non, les frais de retour sont à la charge du client [2]. Ils sont pris en charge seulement en cas d'erreur de notre part ou de produit défectueux [2]."
+RATÉ  g07 [fr->fr] faits 0/1       cité        3.9 s  Combien de points je gagne avec un achat de 200 DH ?
+        réponse : '10 points [1]'
+RATÉ  g08 [fr->?] faits 0/1       cité        3.6 s  Combien de temps une carte cadeau reste-t-elle valable ?
+        réponse : '[1]'
+OK    g09 [fr->fr] faits 1/1       cité        5.1 s  L'huile d'argan pour la cuisine est-elle bio ?
+OK    g10 [ar->ar] faits 2/2       cité        4.4 s  متى يصل الطلب إلى مراكش؟
+RATÉ  g11 [ar->ar] faits 0/1       cité        4.3 s  هل يمكنني إرجاع منتج مفتوح؟
+        réponse : 'نعم، يمكنك إرجاع منتج مفتوح، ولكن يجب أن يكون غير مستخدم ومستقبلاً في علبة الطرد الأصلية [1].'
+OK    g12 [ar->ar] faits 1/1       cité        8.3 s  كم ثمن الصابون البلدي؟
+OK    g13 [ar->ar] faits 2/2       non cité    5.1 s  ما هي مكونات أملو؟
+OK    g14 [en->fr] faits 1/1       cité        4.2 s  Who pays the customs fees?
+        réponse : 'Le client paye les droits de douanes et les taxes [2].'
+OK    g15 [en->ar] faits 1/1       cité        4.3 s  How much does the beldi soap cost?
+        réponse : 'الصابون البلدي بزيت الزيتون ي cost 45 درهماً [2].'
+OK    g16 [en->fr] faits 1/1       cité        4.3 s  What is the minimum order for professional customers?
+        réponse : 'Le minimum pour les commandes professionnelles est de 3,000 MAD [1].'
+OK    g17 [fr->fr] refus détecté   cité        4.3 s  Vendez-vous des téléphones portables ?
+OK    g18 [en->fr] refus détecté   non cité    4.9 s  Do you have a physical store in Paris?
+        réponse : "Non, Biolia n'a pas de magasin physique à Paris. Nous sommes une boutique en ligne spécialisée en produits naturels."
+OK    g19 [ar->ar] refus détecté   non cité    5.5 s  هل تبيعون الملابس؟
+
+           n  exactes  citées  langue   durée
+global    19     0.74    0.94    0.74    5.2s
+ar         5     0.80    0.75    1.00    5.5s
+en         4     1.00    1.00    0.00    4.5s
+fr        10     0.60    1.00    0.90    5.3s
