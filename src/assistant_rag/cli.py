@@ -6,10 +6,12 @@ from importlib import metadata
 from pathlib import Path
 from typing import Annotated
 
+import httpx
 import psycopg
 import typer
 
 from assistant_rag import evaluation
+from assistant_rag.generation import GenerateurOllama, repondre
 from assistant_rag.index import Mode
 from assistant_rag.indexation import indexer_dossier
 from assistant_rag.recherche import IndexPostgres
@@ -94,6 +96,45 @@ def chercher(
         c = resultat.chunk
         apercu = c.texte[:120].replace("\n", " ")
         typer.echo(f"{rang}. [{resultat.score:.3f}] {c.source}\n   {apercu}...\n")
+
+
+@app.command()
+def demander(
+    question: Annotated[str, typer.Argument(help="La question du client.")],
+    k: Annotated[int, typer.Option("-k", help="Nombre de passages fournis au LLM.", min=1)] = 3,
+    mode: OptionMode = Mode.HYBRIDE,
+    reranker: OptionReranker = True,
+) -> None:
+    """Répond à la question d'un client à partir des documents, en citant les sources."""
+    debut = time.perf_counter()
+    with ouvrir_connexion() as conn:
+        index = ouvrir_index(conn)
+        try:
+            reponse = repondre(
+                index, question, GenerateurOllama(), k=k, mode=mode, reranker=reranker
+            )
+        except httpx.HTTPError as erreur:
+            typer.echo(
+                "Erreur : le LLM est injoignable ou le modèle est absent. "
+                "Lancez « docker compose up -d » et téléchargez le modèle.",
+                err=True,
+            )
+            raise typer.Exit(1) from erreur
+    duree = time.perf_counter() - debut
+
+    typer.echo(f"\n{reponse.texte}\n")
+    typer.echo("Sources :")
+    for numero, passage in enumerate(reponse.passages, start=1):
+        marque = "*" if numero in reponse.citations else " "
+        c = passage.chunk
+        typer.echo(f" {marque} [{numero}] {c.source} (caractères {c.debut} à {c.fin})")
+    if reponse.citations_invalides:
+        typer.echo(
+            f"\nAttention : citations inexistantes : {reponse.citations_invalides}", err=True
+        )
+    if not reponse.citations:
+        typer.echo("\nAttention : la réponse ne cite aucune source.", err=True)
+    typer.echo(f"\nDurée : {duree:.1f} s")
 
 
 @app.command()
